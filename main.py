@@ -30,6 +30,13 @@ def main() -> int:
             file=sys.stderr,
         )
         return 1
+    if "\n" in ENTRY_LINE or "\r" in ENTRY_LINE:
+        print(
+            "error: entry line must be a single line "
+            "(no newline or carriage return allowed)",
+            file=sys.stderr,
+        )
+        return 1
 
     # Write the line exactly as-is.
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
